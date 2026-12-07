@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
+@import '@fontsource/dm-sans/700.css';
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --color-surface: oklch(0.16 0.02 260);
+  --color-surface-elevated: oklch(0.2 0.025 260 / 0.72);
+  --color-border: oklch(0.32 0.03 260 / 0.5);
+  --color-accent: oklch(0.78 0.14 175);
+  --color-accent-dim: oklch(0.55 0.1 175);
+  --color-muted: oklch(0.65 0.02 260);
+  --color-danger: oklch(0.65 0.2 25);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply min-h-dvh bg-surface font-sans text-white antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.35 0.08 175 / 0.35), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, oklch(0.25 0.06 280 / 0.25), transparent);
+}
+
+.glass-panel {
+  @apply rounded-2xl border border-border backdrop-blur-xl;
+  background: var(--color-surface-elevated);
+  box-shadow:
+    0 0 0 1px oklch(1 0 0 / 0.04) inset,
+    0 24px 48px oklch(0 0 0 / 0.35);
+}
